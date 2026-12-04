@@ -9,6 +9,7 @@ import {
   parseJsonObject,
   readString,
   readStringRecord,
+  type JsonObject,
 } from "./json.ts";
 import type { RemoteSharedInfo } from "./remotes";
 
@@ -36,6 +37,39 @@ export function resolveSharedConfig(
       ];
     }),
   );
+}
+
+/**
+ * Vite 1.25 defers named exports of a non-eager singleton until federation
+ * init resolves. Nuxt evaluates `vue` and `vue-router` while the client entry
+ * graph loads, then calls `createWebHistory` as hydration starts, so those
+ * exports are still unset. Eager initialization publishes the local exports
+ * during module evaluation. An explicit `eager` value is left untouched, and
+ * `import: false` stays host-provided.
+ */
+export function withEagerVueSingletons(
+  shared: ModuleFederationOptions["shared"],
+): ModuleFederationOptions["shared"] {
+  if (!isJsonObject(shared)) return shared;
+
+  const next: JsonObject = { ...shared };
+  let changed = false;
+
+  for (const packageName of DEFAULT_SHARED_PACKAGES) {
+    const config = next[packageName];
+    if (
+      !isJsonObject(config) ||
+      config.import === false ||
+      config.eager !== undefined
+    ) {
+      continue;
+    }
+
+    next[packageName] = { ...config, eager: true };
+    changed = true;
+  }
+
+  return changed ? (next as SharedConfig) : shared;
 }
 
 export function getSharedPackageNames(

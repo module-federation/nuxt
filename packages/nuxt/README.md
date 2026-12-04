@@ -229,7 +229,7 @@ The default MF Vite `temp-file` SSR loader requires the deployed process to crea
 
 ## Shared dependencies
 
-When `config.shared` is not provided, `vue` and `vue-router` are shared as singletons. Their installed versions become the required versions, and the runtime uses a loaded-first strategy so the host's initialized Vue instance is reused.
+When `config.shared` is not provided, `vue` and `vue-router` are shared as singletons. Their installed versions become the required versions, and the runtime uses a loaded-first strategy so the host's initialized Vue instance is reused. The Vite builder initializes object entries for those two packages eagerly unless `eager` is set explicitly or `import` is `false`.
 
 Override the defaults by providing `config.shared`:
 
