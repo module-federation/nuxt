@@ -16,6 +16,7 @@ import {
   getLocallyProvidedSharedPackageNames,
   getSharedPackageNames,
   validateImportFalseSharedPackages,
+  withEagerVueSingletons,
 } from "./shared";
 import {
   createPortableResolvedShared,
@@ -307,6 +308,11 @@ function createFederationConfig(
       ? { publicPath: "auto" }
       : {}),
     ...options.config,
+    // Vite 1.25 leaves named exports of a non-eager shared singleton unset
+    // until init() resolves. Nuxt calls createWebHistory during hydration,
+    // before that assignment, so the client fails to hydrate. Eager applies
+    // only to the Vite builder; Rspack already chooses its own share timing.
+    shared: withEagerVueSingletons(options.config?.shared),
     dts: resolveNuxtDtsOptions(options.config?.dts, useNuxt().options),
     exposes,
   };

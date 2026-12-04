@@ -458,6 +458,9 @@ test("SSR loader aliases only generated federation runtime imports", () => {
     "\0virtual:mf-REMOTE_ENTRY_ID:host",
     "/@id/virtual:mf-REMOTE_ENTRY_ID:host",
     "/@id/__x00__virtual:mf-REMOTE_ENTRY_ID:host",
+    "virtual:mf:__mfe_internal__host__mf_owner__1__H_A_I__hostAutoInit__H_A_I__.js",
+    "\0virtual:mf:__mfe_internal__host__H_A_I__hostAutoInit__H_A_I__.js",
+    "/@id/__x00__virtual:mf:host__H_A_I__hostAutoInit__H_A_I__.js",
   ]) {
     assert.equal(isMfRemoteEntryImporter(importer), true, importer);
   }

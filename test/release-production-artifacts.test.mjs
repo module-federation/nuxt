@@ -129,9 +129,15 @@ test("server federation keeps the Node target for dual Nuxt builds", async () =>
     repoRoot,
     "apps/host/.output/server/chunks/build",
   );
-  const remoteEntryPath = (await walkFiles(buildChunks)).find((path) =>
-    basename(path).startsWith("virtual_mf-REMOTE_ENTRY_ID"),
-  );
+  const remoteEntryPath = (await walkFiles(buildChunks)).find((path) => {
+    const name = basename(path);
+    if (extname(path) === ".map") return false;
+
+    return (
+      name.startsWith("virtual_mf-REMOTE_ENTRY_ID") ||
+      name.includes("hostAutoInit")
+    );
+  });
   assert.ok(remoteEntryPath, "host server federation control chunk is missing");
 
   const source = await readFile(remoteEntryPath, "utf8");

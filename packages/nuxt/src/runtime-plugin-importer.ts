@@ -2,9 +2,16 @@ const MF_REMOTE_ENTRY_ID = "virtual:mf-REMOTE_ENTRY_ID:";
 export const MF_REMOTE_ENTRY_SSR_ID = "virtual:mf-REMOTE_ENTRY_SSR_ID";
 const MF_EXPOSES_SSR_ID = "virtual:mf-exposes-ssr:";
 const MF_SSR_PATH_SEGMENT = "/__mf_ssr__/";
+const MF_HOST_AUTO_INIT_ID = "__H_A_I__hostAutoInit__H_A_I__";
 
 export function isMfRemoteEntryImporter(importer?: string) {
-  return normalizeMfImporter(importer)?.startsWith(MF_REMOTE_ENTRY_ID) ?? false;
+  const normalized = normalizeMfImporter(importer);
+  if (!normalized) return false;
+
+  return (
+    normalized.startsWith(MF_REMOTE_ENTRY_ID) ||
+    normalized.includes(MF_HOST_AUTO_INIT_ID)
+  );
 }
 
 export function isMfSsrRemoteEntryImporter(importer?: string) {
