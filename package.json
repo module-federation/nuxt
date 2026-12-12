@@ -41,7 +41,7 @@
       "brace-expansion@<2": "1.1.22",
       "brace-expansion@>=2 <3": "2.0.3",
       "flatted": "3.4.2",
-      "minimatch@<4": "3.1.4",
+      "minimatch@<4": "3.1.5",
       "minimatch@>=9 <10": "9.0.7",
       "picomatch@<3": "2.3.2"
     }
