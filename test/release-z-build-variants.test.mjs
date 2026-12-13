@@ -138,7 +138,7 @@ test(
 
     await assert.rejects(
       runCommand(process.execPath, [nuxtCliPath("host"), "build", fixtureRoot]),
-      /Shared dependency "vue" .*requires version "\^99\.0\.0".*host provides "3\.5\.40"/,
+      /Shared dependency "vue" .*requires version "\^99\.0\.0".*host provides "3\.5\.\d+"/,
     );
   },
 );
