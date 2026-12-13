@@ -8,7 +8,7 @@ overrides:
   ajv@<7: 6.14.0
   brace-expansion@<2: 1.1.22
   brace-expansion@>=2 <3: 2.1.8
-  flatted: 3.4.2
+  flatted: 3.6.1
   minimatch@<4: 3.1.5
   minimatch@>=9 <10: 9.0.7
   picomatch@<3: 2.3.2
@@ -3333,8 +3333,8 @@ packages:
     resolution: {integrity: sha512-f7ccFPK3SXFHpx15UIGyRJ/FJQctuKZ0zVuN3frBo4HnK3cay9VEW0R6yPYFHC0AgqhukPzKjq22t5DmAyqGyw==}
     engines: {node: '>=16'}
 
-  flatted@3.4.2:
-    resolution: {integrity: sha512-PjDse7RzhcPkIJwy5t7KPWQSZ9cAbzQXcafsetQoD7sOJRQlGikNbx7yZp2OotDnJyrDcbyRq3Ttb18iYOqkxA==}
+  flatted@3.6.1:
+    resolution: {integrity: sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==}
 
   fnv1a-64@0.1.2:
     resolution: {integrity: sha512-mJbcILTPybAR1jdOwt/lVv8N2cffeJFFP+gVbSAwLEx1ujXH27RpPd8Rokec/KX9c76UYIB6Co+H4lQzxPnJfA==}
@@ -9804,11 +9804,11 @@ snapshots:
 
   flat-cache@4.0.1:
     dependencies:
-      flatted: 3.4.2
+      flatted: 3.6.1
       keyv: 4.5.4
     optional: true
 
-  flatted@3.4.2:
+  flatted@3.6.1:
     optional: true
 
   fnv1a-64@0.1.2: {}
