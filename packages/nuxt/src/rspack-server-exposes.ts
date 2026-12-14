@@ -1,4 +1,4 @@
-import type { HookResult, Nuxt } from "@nuxt/schema";
+import type { Nuxt } from "@nuxt/schema";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, posix, relative, resolve, sep } from "node:path";
 import {
@@ -18,12 +18,6 @@ import { writeSsrOutputFingerprint } from "./server-exposes";
 
 const RSPACK_SSR_GRAPH_DIR = "ssr";
 const STRING_LITERAL_RE = /(["'])(?:\\[\s\S]|(?!\1)[^\\\r\n])*\1/g;
-
-declare module "@nuxt/schema" {
-  interface NuxtHooks {
-    "nitro:build:before": () => HookResult;
-  }
-}
 
 interface PublishedChunk {
   code: string;

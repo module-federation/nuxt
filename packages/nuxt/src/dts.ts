@@ -146,17 +146,21 @@ export function registerDtsTemplates(
       ...nuxt.options._layers.map((layer) => layer.config.rootDir),
     ]);
 
+    // Nuxt 4.7 writes generated tsconfigs and declarations to `typesDir`,
+    // which stays at `.nuxt` when a production build moves buildDir.
+    const typesDir = nuxt.options.typesDir || nuxt.options.buildDir;
+
     addTemplate({
       filename: DTS_TSCONFIG_FILE,
       write: true,
       getContents: () =>
         JSON.stringify(
           {
-            extends: "./tsconfig.app.json",
+            extends: join(typesDir, "tsconfig.app.json"),
             // `nuxt build` moves buildDir under `node_modules/.cache` when
             // `.nuxt` already exists, and TypeScript drops `include` matches
             // inside `node_modules`, so both entries are listed explicitly.
-            files: ["./nuxt.d.ts", `./${DTS_EXPOSES_FILE}`],
+            files: [join(typesDir, "nuxt.d.ts"), `./${DTS_EXPOSES_FILE}`],
             compilerOptions: {
               rootDir: declarationRoot,
               tsBuildInfoFile: join(

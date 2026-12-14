@@ -54,7 +54,9 @@ export async function assertPublishedSsrExposeGraph(
   const exposedModules = [];
   for (const [path, moduleSource] of graph) {
     if (
-      !/Object\.defineProperty\([^,]+,\s*["']__esModule["']/.test(moduleSource)
+      !/Object\.defineProperty\([^,]+,\s*["']__esModule["']|Object\.defineProperties\([^,]+,\s*\{[^}]*\b__esModule:/.test(
+        moduleSource,
+      )
     ) {
       continue;
     }

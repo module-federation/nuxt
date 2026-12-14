@@ -1,4 +1,4 @@
-import type { HookResult, Nuxt } from "@nuxt/schema";
+import type { Nuxt } from "@nuxt/schema";
 import {
   cpSync,
   existsSync,
@@ -16,23 +16,6 @@ import {
 import { resolveGeneratedTypesFileNames } from "./dts";
 import { isJsonObject, parseJsonObject } from "./json";
 import type { ModuleOptions } from "./options";
-
-type NitroPublicAssetsContext = {
-  options: {
-    buildDir: string;
-    output: {
-      publicDir: string;
-    };
-  };
-};
-
-declare module "@nuxt/schema" {
-  interface NuxtHooks {
-    "nitro:build:public-assets": (
-      nitro: NitroPublicAssetsContext,
-    ) => HookResult;
-  }
-}
 
 export function registerRemoteEntryAssetCopy(
   nuxt: Nuxt,
@@ -55,7 +38,7 @@ export function registerRemoteEntryAssetCopy(
   nuxt.hook("nitro:build:public-assets", (nitro) => {
     for (const file of remoteEntryFiles) {
       const src = resolveClientAssetSource(
-        nitro.options.buildDir,
+        nuxt.options.buildDir,
         buildAssetsDir,
         file,
       );

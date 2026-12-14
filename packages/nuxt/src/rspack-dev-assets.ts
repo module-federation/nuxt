@@ -1,8 +1,13 @@
 import type { Nuxt } from "@nuxt/schema";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { posix } from "node:path";
-import { resolveFederationAssetFileNames } from "./federation-paths";
+import {
+  resolveFederationAssetFileNames,
+  resolveRemoteEntryFileName,
+  resolveSsrRemoteEntryFileName,
+} from "./federation-paths";
 import { normalizeBase, type ModuleOptions } from "./options";
+import { findModuleSpecifiers } from "./server-output-portability";
 
 interface DevEvent {
   node?: { req: IncomingMessage; res: ServerResponse };
@@ -20,10 +25,14 @@ export function registerRspackDevAssets(nuxt: Nuxt, options: ModuleOptions) {
   );
   const publicBase = normalizeBase(options.base);
   const federationFiles = resolveFederationAssetFileNames(options);
+  const ssrEntryFile = resolveSsrRemoteEntryFileName(
+    resolveRemoteEntryFileName(options),
+  );
   let clientAssets = new Map<string, string | Uint8Array>();
+  let ssrAssets = new Map<string, string | Uint8Array>();
 
   nuxt.hook("rspack:compile", ({ name, compiler }) => {
-    if (name !== "client") return;
+    if (name !== "client" && name !== "server") return;
     compiler.hooks.thisCompilation.tap(
       "NuxtFederationDevAssets",
       (compilation) => {
@@ -33,14 +42,25 @@ export function registerRspackDevAssets(nuxt: Nuxt, options: ModuleOptions) {
             stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT,
           },
           () => {
-            clientAssets = new Map(
+            const assets = new Map<string, string | Uint8Array>(
               compilation
                 .getAssets()
-                .map(({ name, source }) => [
-                  posix.join(assetsPrefix, name),
-                  source.source(),
-                ]),
+                .map(({ name, source }) => [name, source.source()]),
             );
+            // Nuxt 4.7 no longer serves the server compiler's output in dev,
+            // so publish the SSR remote entry and the chunks it reaches.
+            const served =
+              name === "server"
+                ? collectSsrEntryGraph(assets, ssrEntryFile)
+                : assets;
+            const prefixed = new Map(
+              [...served].map(([file, source]) => [
+                posix.join(assetsPrefix, file),
+                source,
+              ]),
+            );
+            if (name === "server") ssrAssets = prefixed;
+            else clientAssets = prefixed;
           },
         );
       },
@@ -85,7 +105,7 @@ export function registerRspackDevAssets(nuxt: Nuxt, options: ModuleOptions) {
         return Symbol.for("h3.handled");
       }
 
-      const source = clientAssets.get(pathname);
+      const source = clientAssets.get(pathname) ?? ssrAssets.get(pathname);
       if (source === undefined) return (handler as DevHandler)(request);
 
       node.res.statusCode = method === "OPTIONS" ? 204 : 200;
@@ -98,6 +118,34 @@ export function registerRspackDevAssets(nuxt: Nuxt, options: ModuleOptions) {
     };
   });
   nuxt.hook("close", removeHook);
+}
+
+function collectSsrEntryGraph(
+  assets: Map<string, string | Uint8Array>,
+  entryFile: string,
+) {
+  const graph = new Map<string, string | Uint8Array>();
+  const pending = [entryFile];
+
+  while (pending.length > 0) {
+    const fileName = pending.pop()!;
+    const source = assets.get(fileName);
+    if (source === undefined || graph.has(fileName)) continue;
+
+    graph.set(fileName, source);
+    const code =
+      typeof source === "string" ? source : Buffer.from(source).toString();
+    for (const specifier of findModuleSpecifiers(code)) {
+      if (!specifier.startsWith(".")) continue;
+      pending.push(
+        posix.normalize(
+          posix.join(posix.dirname(fileName), specifier.replace(/[?#].*$/, "")),
+        ),
+      );
+    }
+  }
+
+  return graph;
 }
 
 function contentType(path: string) {
