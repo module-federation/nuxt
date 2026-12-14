@@ -11,13 +11,13 @@
   },
   "dependencies": {
     "@module-federation/nuxt": "workspace:*",
-    "nuxt": "4.5.1",
+    "nuxt": "4.7.1",
     "vue": "3.5.47",
     "vue-router": "5.7.1",
     "ufo": "1.6.4",
     "@module-federation/bridge-vue3": "^2.8.2"
   },
   "devDependencies": {
-    "@nuxt/rspack-builder": "4.5.1"
+    "@nuxt/rspack-builder": "4.7.1"
   }
 }
