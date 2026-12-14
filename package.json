@@ -37,7 +37,7 @@
   },
   "pnpm": {
     "overrides": {
-      "ajv@<7": "6.15.0",
+      "ajv@<7": "8.20.0",
       "brace-expansion@<2": "5.1.4",
       "brace-expansion@>=2 <3": "2.1.8",
       "flatted": "3.6.1",
