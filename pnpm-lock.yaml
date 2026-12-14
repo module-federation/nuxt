@@ -33,11 +33,11 @@ importers:
         specifier: ^2.10.7
         version: 2.11.14
       typescript:
-        specifier: 6.0.3
-        version: 6.0.3
+        specifier: 7.0.2
+        version: 7.0.2
       vue-tsc:
         specifier: ^3.3.8
-        version: 3.4.1(typescript@6.0.3)
+        version: 3.4.1(typescript@7.0.2)
 
   apps/host:
     dependencies:
@@ -5327,11 +5327,6 @@ packages:
     resolution: {integrity: sha512-YGYEVz3Fm5iy/AybuA0oyNFq7H4CgQNfRp/qfe8nurE1kuCeNm3/vfm9X4Mtl+qLyaKJUh5xrFZwogr41SMjYA==}
     engines: {node: '>=20'}
 
-  typescript@6.0.3:
-    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
-    engines: {node: '>=14.17'}
-    hasBin: true
-
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
     engines: {node: '>=16.20.0'}
@@ -9907,15 +9902,6 @@ snapshots:
     dependencies:
       '@volar/source-map': 2.4.33
 
-  '@volar/language-service@2.4.33(typescript@6.0.3)':
-    dependencies:
-      '@volar/language-core': 2.4.33
-      vscode-languageserver-protocol: 3.18.7
-      vscode-languageserver-textdocument: 1.0.16
-      vscode-uri: 3.2.0
-    optionalDependencies:
-      typescript: 6.0.3
-
   '@volar/language-service@2.4.33(typescript@7.0.2)':
     dependencies:
       '@volar/language-core': 2.4.33
@@ -9926,15 +9912,6 @@ snapshots:
       typescript: 7.0.2
 
   '@volar/source-map@2.4.33': {}
-
-  '@volar/typescript@2.4.33(typescript@6.0.3)':
-    dependencies:
-      '@volar/language-core': 2.4.33
-      '@volar/language-service': 2.4.33(typescript@6.0.3)
-      path-browserify: 1.0.1
-      vscode-uri: 3.2.0
-    optionalDependencies:
-      typescript: 6.0.3
 
   '@volar/typescript@2.4.33(typescript@7.0.2)':
     dependencies:
@@ -14027,8 +14004,6 @@ snapshots:
     dependencies:
       tagged-tag: 1.0.0
 
-  typescript@6.0.3: {}
-
   typescript@7.0.2:
     optionalDependencies:
       '@typescript/typescript-aix-ppc64': 7.0.2
@@ -14754,12 +14729,6 @@ snapshots:
       - rollup
       - unloader
       - webpack
-
-  vue-tsc@3.4.1(typescript@6.0.3):
-    dependencies:
-      '@volar/typescript': 2.4.33(typescript@6.0.3)
-      '@vue/language-core': 3.4.1
-      typescript: 6.0.3
 
   vue-tsc@3.4.1(typescript@7.0.2):
     dependencies:
