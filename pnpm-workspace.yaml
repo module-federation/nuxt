@@ -1,3 +1,16 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+overrides:
+  "ajv@<7": 8.20.0
+  "brace-expansion@<2": 5.1.4
+  "brace-expansion@>=2 <3": 5.1.4
+  "flatted": 3.6.1
+  "minimatch@<4": 11.0.13
+  "minimatch@>=9 <10": 11.0.13
+  "picomatch@<3": 4.0.7
+
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true
