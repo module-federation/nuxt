@@ -76,6 +76,7 @@ export async function registerFederationPlugin(
     : { mappings: {}, traceIncludes: [] };
 
   registerRuntimePluginResolver();
+  registerVuePackagesBypassPlugin();
   registerServerFederationPrePlugin(enableSsrRemoteLoader);
   const dev = useNuxt().options.dev;
   const serverSharedPackages = dev
@@ -518,6 +519,60 @@ function registerRuntimePluginResolver() {
         // Runtime plugin imports originate in MF virtual modules, which have
         // no filesystem parent for normal package export resolution.
         if (id === SHARED_STRATEGY_PLUGIN) return sharedStrategyPath;
+      },
+    },
+    { prepend: true },
+  );
+}
+
+const MF_SHARED_INTERNAL_IMPORTER_RE =
+  /__prebuild__|__loadShare__|localSharedImportMap|hostAutoInit|__H_A_I__/;
+
+type VuePackagesResolveId = (
+  this: unknown,
+  id: string,
+  importer: string | undefined,
+  ...rest: unknown[]
+) => unknown;
+
+/**
+ * Nuxt 4.7 resolves every Vue runtime import from one pinned importer. MF Vite
+ * tells its own virtual modules apart by importer, so the local Vue fallback
+ * would resolve to the share proxy it backs. Let MF's modules resolve Vue
+ * themselves.
+ */
+function registerVuePackagesBypassPlugin() {
+  addVitePlugin(
+    {
+      name: "module-federation:nuxt:vue-packages-bypass",
+      configResolved(config) {
+        for (const plugin of config.plugins) {
+          if (plugin.name !== "nuxt:vue-packages") continue;
+
+          const hook = plugin.resolveId as
+            | VuePackagesResolveId
+            | { handler: VuePackagesResolveId }
+            | undefined;
+          if (!hook) continue;
+
+          const original = typeof hook === "function" ? hook : hook.handler;
+          const handler: VuePackagesResolveId = function (
+            id,
+            importer,
+            ...rest
+          ) {
+            if (importer && MF_SHARED_INTERNAL_IMPORTER_RE.test(importer)) {
+              return;
+            }
+            return original.call(this, id, importer, ...rest);
+          };
+
+          if (typeof hook === "function") {
+            plugin.resolveId = handler as typeof plugin.resolveId;
+          } else {
+            hook.handler = handler;
+          }
+        }
       },
     },
     { prepend: true },
