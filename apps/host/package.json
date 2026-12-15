@@ -14,7 +14,7 @@
     "@module-federation/nuxt": "workspace:*",
     "@pinia/nuxt": "1.0.3",
     "nuxt": "4.7.1",
-    "pinia": "3.0.4",
+    "pinia": "4.1.0",
     "ufo": "1.6.4",
     "vue": "3.5.47",
     "vue-router": "5.7.1"
