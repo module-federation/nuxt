@@ -16,7 +16,7 @@
     "vue-router": "5.7.1",
     "ufo": "1.6.4",
     "@module-federation/bridge-vue3": "^2.8.2",
-    "@pinia/nuxt": "1.0.3",
+    "@pinia/nuxt": "1.0.4",
     "pinia": "4.1.0"
   },
   "devDependencies": {

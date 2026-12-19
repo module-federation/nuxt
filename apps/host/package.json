@@ -12,7 +12,7 @@
   "dependencies": {
     "@module-federation/bridge-vue3": "^2.8.2",
     "@module-federation/nuxt": "workspace:*",
-    "@pinia/nuxt": "1.0.3",
+    "@pinia/nuxt": "1.0.4",
     "nuxt": "4.7.1",
     "pinia": "4.1.0",
     "ufo": "1.6.4",
