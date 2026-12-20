@@ -4,7 +4,7 @@ packages:
 
 overrides:
   "ajv@<7": 8.20.0
-  "brace-expansion@<2": 5.1.5
+  "brace-expansion@<2": 5.1.6
   "brace-expansion@>=2 <3": 5.1.5
   "flatted": 3.6.1
   "minimatch@<4": 11.0.13
