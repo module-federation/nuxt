@@ -7,7 +7,7 @@ overrides:
   "brace-expansion@<2": 5.1.6
   "brace-expansion@>=2 <3": 5.1.6
   "flatted": 3.6.1
-  "minimatch@<4": 11.0.17
+  "minimatch@<4": 11.0.18
   "minimatch@>=9 <10": 11.0.18
   "picomatch@<3": 4.0.7
 
