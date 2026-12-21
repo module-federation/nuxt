@@ -186,7 +186,7 @@ overrides:
   brace-expansion@<2: 5.1.6
   brace-expansion@>=2 <3: 5.1.6
   flatted: 3.6.1
-  minimatch@<4: 11.0.15
+  minimatch@<4: 11.0.17
   minimatch@>=9 <10: 11.0.15
   picomatch@<3: 4.0.7
 
@@ -3664,8 +3664,8 @@ packages:
     resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
     engines: {node: 20 || >=22}
 
-  minimatch@11.0.15:
-    resolution: {integrity: sha512-L/XAHCdt0oIB4bHqDAg6NpWGNYJ31chVkNcTWl22hmYikJGieeRpGIYQzQ4a59mI+T7++Zyb325wA3dhB4mhAQ==}
+  minimatch@11.0.17:
+    resolution: {integrity: sha512-SdnhZOAOPrdJXUaAO1pFPHYX7qNmY7hqNPyPvIog8rB9hf4C0cHb0LIM6mAOK1dxZ/A+B3L4NrlfbXoZHkco1Q==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -9117,7 +9117,7 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.4
 
-  minimatch@11.0.15:
+  minimatch@11.0.17:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.9
       brace-expansion: 5.1.4
@@ -9950,7 +9950,7 @@ snapshots:
     dependencies:
       make-dir: 3.1.0
       mime: 2.5.2
-      minimatch: 11.0.15
+      minimatch: 11.0.17
       postcss: 8.5.35
       xxhashjs: 0.2.2
 
