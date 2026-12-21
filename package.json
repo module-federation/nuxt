@@ -23,7 +23,7 @@
     "dev:rspack": "pnpm build:package && turbo run dev --filter=nuxt-host-rspack --filter=nuxt-remote-rspack"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@changesets/cli": "^3.0.0",
     "defu": "6.1.7",
     "prettier": "^3.9.6",
