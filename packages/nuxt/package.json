@@ -62,7 +62,7 @@
   },
   "dependencies": {
     "@module-federation/runtime": "2.9.7",
-    "@module-federation/vite": "1.26.1",
+    "@module-federation/vite": "1.26.2",
     "@nuxt/kit": "^4.5.1",
     "@nuxt/schema": "^4.5.1",
     "@module-federation/enhanced": "2.9.7",
