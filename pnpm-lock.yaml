@@ -187,7 +187,7 @@ overrides:
   brace-expansion@>=2 <3: 5.1.6
   flatted: 3.6.1
   minimatch@<4: 11.0.20
-  minimatch@>=9 <10: 11.0.20
+  minimatch@>=9 <10: 11.0.21
   picomatch@<3: 4.0.7
 
 importers:
