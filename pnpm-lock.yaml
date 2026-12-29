@@ -349,7 +349,7 @@ importers:
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.7(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.7(supports-color@10.2.2)))(@oxc-project/types@0.164.0)(@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7))(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24))(@types/node@26.6.12)(@vue/compiler-sfc@3.5.47)(acorn@8.19.2)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3)))(rolldown@1.6.0)(rollup-plugin-visualizer@7.3.0(rolldown@1.6.0)(rollup@4.71.0))(rollup@4.71.0)(srvx@1.0.10)(supports-color@10.2.2)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))(vue-tsc@3.4.5(typescript@6.0.3))(webpack@5.111.1(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.0.2))(yaml@2.9.0)
       tsdown:
         specifier: ^0.23.0
-        version: 0.23.12(@vue/language-core@3.4.5)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))
+        version: 0.23.13(@vue/language-core@3.4.5)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))
       vue-tsc:
         specifier: 3.4.5
         version: 3.4.5(typescript@6.0.3)
@@ -4646,6 +4646,10 @@ packages:
     resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
     engines: {node: '>=18'}
 
+  tinyexec@1.6.0:
+    resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
+    engines: {node: '>=18'}
+
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
@@ -4689,14 +4693,14 @@ packages:
       '@typescript/native-preview':
         optional: true
 
-  tsdown@0.23.12:
-    resolution: {integrity: sha512-WTzOcIIaQJtrJEgclNUz9pIzBrUZOtb5qjX+0cK+WibMETdwd5GybihvTJkWpqRwtRYB1E6vBs8jCCowKCMCIQ==}
+  tsdown@0.23.13:
+    resolution: {integrity: sha512-7xwZtXbEtvHYRJw72asmg1y3Z4Yv+4g6j6ASt4lfudkyHYOBAXno7AgXxVZZtDV1VP2AesKEKpBsi3UE3rUgrg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@arethetypeswrong/core': ^0.18.1
-      '@tsdown/css': 0.23.12
-      '@tsdown/exe': 0.23.12
+      '@tsdown/css': 0.23.13
+      '@tsdown/exe': 0.23.13
       '@vitejs/devtools': '*'
       publint: ^0.3.8
       tsx: '*'
@@ -10460,6 +10464,8 @@ snapshots:
 
   tinyexec@1.5.1: {}
 
+  tinyexec@1.6.0: {}
+
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
@@ -10493,7 +10499,7 @@ snapshots:
     optionalDependencies:
       '@rspack/core': 2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24)
 
-  tsdown@0.23.12(@vue/language-core@3.4.5)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3)):
+  tsdown@0.23.13(@vue/language-core@3.4.5)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3)):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -10504,7 +10510,7 @@ snapshots:
       picomatch: 4.0.7
       rolldown: 1.6.0
       rolldown-plugin-dts: 0.31.3(@vue/language-core@3.4.5)(rolldown@1.6.0)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))
-      tinyexec: 1.5.1
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyps: 0.5.2
       unconfig-core: 7.5.0
